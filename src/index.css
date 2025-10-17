@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 25% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 217 91% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 217 91% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 217 91% 35%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 217 91% 35%;
+    --sidebar-accent: 217 91% 45%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 217 80% 40%;
+    --sidebar-ring: 142 76% 36%;
+
+    --neon-primary: 217 91% 50%;
+    --neon-secondary: 142 76% 45%;
+    --neon-accent: 24 95% 60%;
+    --neon-violet: 271 76% 53%;
+    --neon-blue: 217 91% 50%;
+  }
+
+  .dark {
+    --background: 215 28% 10%;
+    --foreground: 210 20% 92%;
+
+    --card: 215 27% 14%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 215 27% 14%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 217 91% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 76% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 10% 60%;
+
+    --accent: 24 95% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 217 91% 45%;
+
+    --sidebar-background: 215 30% 12%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 217 91% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 18%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 142 76% 40%;
+
+    --neon-primary: 217 91% 55%;
+    --neon-secondary: 142 76% 50%;
+    --neon-accent: 24 95% 65%;
+    --neon-violet: 271 76% 58%;
+    --neon-blue: 217 91% 55%;
+  }
+}
+
+@layer components {
+  .neon-text {
+    text-shadow: 0 0 8px hsl(var(--neon-violet) / 0.6),
+                 0 0 15px hsl(var(--neon-blue) / 0.4);
+  }
+
+  .neon-border {
+    border: 2px solid hsl(var(--neon-violet));
+    box-shadow: 0 0 10px hsl(var(--neon-violet) / 0.6),
+                inset 0 0 10px hsl(var(--neon-violet) / 0.3);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 15px hsl(var(--neon-violet) / 0.5),
+                0 0 30px hsl(var(--neon-blue) / 0.3);
+  }
+
+  .neon-btn {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 8px hsl(var(--neon-blue) / 0.4);
+  }
+
+  .neon-btn:hover {
+    box-shadow: 0 0 12px hsl(var(--neon-blue) / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .bg-neon-gradient {
+    background: linear-gradient(135deg, hsl(217 91% 35%) 0%, hsl(271 76% 40%) 50%, hsl(217 91% 45%) 100%);
+  }
+
+  .floating-element {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    33% { transform: translateY(-30px) translateX(20px); }
+    66% { transform: translateY(20px) translateX(-20px); }
+  }
+
+  .sliding-background {
+    animation: slideBackground 20s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  @keyframes slideBackground {
+    0% { background-position: 0% 0%; }
+    100% { background-position: -200% 0%; }
+  }
+
+  @keyframes slideBackgroundHero {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+  }
+
+  .hero-bg-layer {
+    background-size: 120%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
